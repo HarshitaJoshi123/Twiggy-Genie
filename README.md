@@ -276,6 +276,7 @@ The six remaining failures (IDs 5, 6, 15, 20, 29 and 34) included unavailable ci
 | Hosted official MCP SDK smoke test | Passed: all eight tool schemas, authentication, cart, preview, replay, isolation and Genie MCP round trip |
 | Local 40-intent hybrid evaluation | 85% task success, zero observed constraint violations |
 | Local development integration checks | Mocked LangGraph, shared-cart invitation/revocation, time suggestions, SSE and safe recovery checked |
+| Hosted bonus integration test | Passed: shared cart isolation, invite revocation, time-based suggestions, chat SSE and order SSE |
 
 ## Feature status
 
