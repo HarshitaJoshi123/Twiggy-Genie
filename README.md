@@ -2,7 +2,11 @@
 
 **Good food. Just ask.**
 
-Twiggy Genie is a conversational AI food-ordering platform built for **India AI Open — AI Engineer (Build), Round 2**. It helps users discover dishes, manage their cart and place simulated orders based on dietary preferences, allergies, budget and delivery constraints.
+**Twiggy Genie** is an AI-powered food-ordering platform that enables users to discover restaurants, explore menus, manage carts, and place simulated orders through natural-language conversations.
+
+Traditional food-ordering platforms require users to manually navigate menus and apply multiple filters to find meals that match their dietary preferences, allergies, budget, and delivery requirements. Twiggy Genie simplifies this process through an intelligent conversational agent that understands user preferences and automates the ordering workflow.
+
+Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform integrates with compatible external AI assistants while providing personalized recommendations, backend-enforced safety guardrails, explicit order confirmation, and live order tracking.
 
 **[Live Demo](https://twiggy-genie-c86k.onrender.com) · [Architecture](ARCHITECTURE.md) · [Evaluation Results](evals/results-groq.json)**
 
