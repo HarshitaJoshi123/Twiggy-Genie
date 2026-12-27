@@ -268,6 +268,8 @@ Results: [Deterministic baseline](evals/results.json) · [Groq-enabled hybrid ru
 
 The hybrid run includes both deterministic and model-driven paths. Engine counts (possibly overlapping): deterministic 18, deterministic-fallback 23, groq-fallback 1, and groq-langgraph 3.
 
+A post-fix regression evaluation also achieved 85% task success with zero observed constraint violations using deterministic routing and fallback.
+
 The estimated model cost was calculated using the recorded token usage and [Groq GPT-OSS 20B pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b) of $0.17 per million input tokens and $0.36 per million output tokens. This is a post-run estimate, not actual provider billing, and excludes calls without reported usage metadata.
 
 For future evaluations, pricing can be configured using `GROQ_INPUT_USD_PER_MILLION` and `GROQ_OUTPUT_USD_PER_MILLION`. Zero observed constraint violations represents the evaluation results and is not a formal safety guarantee.
