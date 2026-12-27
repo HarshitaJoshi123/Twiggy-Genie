@@ -14,12 +14,25 @@ Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform in
 
 ## Features
 
-- Natural-language ordering with multi-turn cart edits and explicit checkout confirmation.
-- Personalized search across 120 restaurants and 3,000 dishes.
-- Backend-enforced diet, allergen, budget and availability checks.
-- Eight authenticated remote MCP tools for Genie and compatible external assistants.
-- Live tool-call traces, order tracking, voice ordering and Hinglish support.
-- Previous-order recall, shared carts and time/weather-based suggestions.
+| Feature | Description |
+|---|---|
+| Conversational AI | Discover and order food through natural-language conversations with Genie. |
+| Personalized Food Discovery | Search across 120 restaurants and 3,000 dishes based on cuisine, diet, allergens, budget, ratings, and delivery time. |
+| User Authentication & Profile | Secure signup and login with personalized dietary preferences, allergies, address, and default budget. |
+| Multi-Turn Conversations | Refine requests, modify quantities, and replace dishes without restarting the conversation. |
+| Smart Cart Management | Add, remove, and update items with automatically calculated totals and estimated delivery time. |
+| Safety Guardrails | Backend-enforced dietary, allergen, budget, availability, and prompt-injection checks. |
+| Secure Order Confirmation | Order placement requires explicit user approval, with additional confirmation for orders above ₹2,000. |
+| Remote MCP Integration | Eight authenticated and typed MCP tools accessible through compatible external AI assistants. |
+| Live Tool-Call Trace | Displays the tools executed by the agent during the conversation. |
+| Streaming Responses | Progressively displays agent responses and live tool events using Server-Sent Events (SSE). |
+| Order Tracking & Cancellation | Tracks simulated orders through delivery stages and allows eligible orders to be cancelled. |
+| Preference Memory | Uses previous orders to provide personalized recommendations based on current restrictions. |
+| Voice Ordering | Supports voice input and spoken responses through the browser Web Speech API. |
+| Hinglish Support | Allows users to interact with Genie using Hindi-English mixed conversations. |
+| Group Ordering | Enables friends to contribute items to a shared cart using an invitation link. |
+| Context-Aware Recommendations | Provides food suggestions based on the time of day and available weather information. |
+| Demo Mode | Allows users to explore the application without creating a permanent account. |
 
 ## Architecture
 
