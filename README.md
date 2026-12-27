@@ -8,7 +8,7 @@ Traditional food-ordering platforms require users to manually navigate menus and
 
 Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform integrates with compatible external AI assistants while providing personalized recommendations, backend-enforced safety guardrails, explicit order confirmation, and live order tracking.
 
-**[Live Demo](https://twiggy-genie-c86k.onrender.com) · [Architecture](ARCHITECTURE.md) · [Evaluation Results](evals/results-groq.json)**
+**[Live Demo](https://twiggy-genie-c86k.onrender.com) · [Architecture](ARCHITECTURE.md) · [Evaluation Results](evals/results-groq-priced.json)**
 
 > This is a simulated food delivery platform. No real orders, payments or restaurant deliveries are processed.
 
@@ -249,11 +249,15 @@ All 40 supplied intents were evaluated through the locally running HTTP applicat
 | Average latency per intent | 141.25 ms | 9,220.76 ms |
 | Reported input tokens | 0 | 13,145 |
 | Reported output tokens | 0 | 1,417 |
-| Estimated model cost (USD) | 0 | Not available |
+| Estimated model cost (USD) | $0.00 | $0.00274477 |
 
-Results: [deterministic baseline](evals/results.json) · [Groq-enabled hybrid run](evals/results-groq.json).
+Results: [Deterministic baseline](evals/results.json) · [Groq-enabled hybrid run](evals/results-groq.json) · [Cost estimation](evals/results-groq-priced.json).
 
-The hybrid run includes deterministic and model-driven paths, not Groq alone. Engine counts (possibly overlapping): deterministic 18, deterministic-fallback 23, groq-fallback 1, groq-langgraph 3. Cost is `null` because pricing was not configured. Set verified rates via `GROQ_INPUT_USD_PER_MILLION` and `GROQ_OUTPUT_USD_PER_MILLION` to estimate cost from reported tokens; calls without usage metadata are excluded. Zero observed violations is finite-test evidence, not a formal guarantee.
+The hybrid run includes both deterministic and model-driven paths. Engine counts (possibly overlapping): deterministic 18, deterministic-fallback 23, groq-fallback 1, and groq-langgraph 3.
+
+The estimated model cost was calculated using the recorded token usage and [Groq GPT-OSS 20B pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b) of $0.17 per million input tokens and $0.36 per million output tokens. This is a post-run estimate, not actual provider billing, and excludes calls without reported usage metadata.
+
+For future evaluations, pricing can be configured using `GROQ_INPUT_USD_PER_MILLION` and `GROQ_OUTPUT_USD_PER_MILLION`. Zero observed constraint violations represents the evaluation results and is not a formal safety guarantee.
 
 ### Iteration and failure analysis
 
@@ -282,7 +286,7 @@ The six remaining failures (IDs 5, 6, 15, 20, 29 and 34) included unavailable ci
 | M3: Remote MCP | Implemented; hosted SDK test passed |
 | M4: Genie agent | Implemented; multi-turn routing and guarded checkout |
 | M5: Guardrails | Implemented; evaluated locally |
-| M6: Evaluations | 40 intents, results recorded; cost unavailable |
+| M6: Evaluations | 40 intents evaluated; results and estimated cost recorded |
 | G1: Streaming and tool traces | Live SSE tool events; final text chunked after computation, not raw LLM token streaming |
 | G2: Preference memory | Previous-order recall, revalidated |
 | G3: Live order tracking | Authenticated SSE |
