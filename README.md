@@ -36,29 +36,17 @@ Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform in
 
 ## Application Screenshots
 
-### Landing Page
+| Landing Page | User Registration |
+| :---: | :---: |
+| <img src="docs/screenshots/landing.webp" width="400" alt="Landing Page"> | <img src="docs/screenshots/signup.webp" width="400" alt="User Registration"> |
 
-![Landing Page](docs/screenshots/landing.webp)
+| Genie AI Assistant | Conversational Ordering |
+| :---: | :---: |
+| <img src="docs/screenshots/genie.webp" width="400" alt="Genie Assistant"> | <img src="docs/screenshots/ordering.webp" width="400" alt="Order Preview"> |
 
-### User Registration
-
-![User Registration](docs/screenshots/signup.webp)
-
-### Genie AI Assistant
-
-![Genie AI Assistant](docs/screenshots/genie.webp)
-
-### Conversational Ordering and Cart Preview
-
-![Conversational Ordering](docs/screenshots/ordering.webp)
-
-### Explore Menu
-
-![Explore Menu](docs/screenshots/explore.webp)
-
-### Remote MCP Integration
-
-![MCP Integration](docs/screenshots/mcp.webp)
+| Explore Menu | Remote MCP Integration |
+| :---: | :---: |
+| <img src="docs/screenshots/explore.webp" width="400" alt="Explore Menu"> | <img src="docs/screenshots/mcp.webp" width="400" alt="MCP Integration"> |
 
 ## Architecture
 
