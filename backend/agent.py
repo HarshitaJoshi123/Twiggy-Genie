@@ -10,12 +10,19 @@ from mcp.client.streamable_http import streamablehttp_client
 from . import db,commerce as c
 from .schemas import CartView
 POSITIVE=re.compile(r"^(yes(?:[, ]+(?:please|order it|place it|confirm))?|confirm(?: order)?|haan|ha|han|kar do|proceed|i confirm|order it|place order)[.! ]*$",re.I)
-NO=re.compile(r"^(no(?: thanks)?|not now|nahi|cancel preview)[.! ]*$",re.I)
+NO=re.compile(r"^(no(?: thanks)?|not now|nahi[n]?|cancel preview)[.! ]*$",re.I)
+# Cart-clearing consent is separate from order-placement consent.
+CLEAR_YES=re.compile(r"^(?:yes(?:[, ]+please)?|haan|ha|han|kar do|clear it|clear(?: my| the)? cart|empty(?: my| the)? cart)[.! ]*$",re.I)
 NAMES=sorted({re.sub(r" \(.+\)$","",d["name"]) for d in c.DISHES},key=len,reverse=True)
 def parse(text):
     t=text.lower();out={}
-    m=re.search(r"(?:under|below|within|budget(?: of)?|up to|upto|andar|tak|₹|rs\.?|inr)\s*₹?\s*(\d+)",t) or re.search(r"(\d+)\s*(?:rupees|rs|₹|ke andar)",t)
-    if m:out["max_total"]=int(m[1])
+    # Accept both English and Hinglish amounts, including ₹2,000 and
+    # phrases such as "300 rupaye ke andar" / "500 tak".
+    number=r"(\d+(?:,\d+)*)"
+    prefix=r"(?:\b(?:under|below|within|budget(?: of)?|up to|upto|andar|tak|rs\.?|inr)\s*₹?\s*|₹\s*)"
+    suffix=r"\s*(?:(?:rupees?|rupay(?:e|a)?|rupaiye|rupey|rs\.?|inr|(?:ke\s+)?(?:andar|tak)|se\s+kam)\b|₹)"
+    m=re.search(prefix+number,t) or re.search(number+suffix,t)
+    if m:out["max_total"]=int(m[1].replace(",",""))
     m=re.search(r"(\d+)\s*(?:minutes?|mins?|min)\b",t)
     if m:out["max_eta_minutes"]=int(m[1])
     if re.search(r"non[ -]?veg",t):out["diet"]="nonveg"
@@ -24,9 +31,10 @@ def parse(text):
     elif re.search(r"vegetarian|\bveg\b|shakahari",t):out["diet"]="veg"
     if re.search(r"less spicy|mild|not spicy|kam teekha",t):out["max_spice"]=2
     elif re.search(r"spicy|teekha|tikha",t):out["min_spice"]=4
-    names={"peanut":"peanuts?","tree_nut":"tree nuts?|nuts?","dairy":"dairy|milk","gluten":"gluten","egg":"eggs?","soy":"soy","shellfish":"shellfish"}
-    blocked=[x for x,pattern in names.items() if re.search(r"(?:no |without |allergic to |avoid )(?:"+pattern+r")\b|(?:"+pattern+r")[ -]free",t)]
-    if "peanut" in blocked and not re.search(r"\b(?:tree nuts?|no nuts?)\b",t):blocked=[x for x in blocked if x!="tree_nut"]
+    names={"peanut":r"peanuts?|groundnuts?|moongfali|mungfali|moongphali","tree_nut":r"tree nuts?|nuts?","dairy":r"dairy|milk|doodh","gluten":r"gluten","egg":r"eggs?|anda|ande","soy":r"soy","shellfish":r"shellfish"}
+    blocked=[x for x,pattern in names.items() if re.search(
+        r"\b(?:no|without|allergic\s+to|avoid|bina|bagair|bager)\s+(?:"+pattern+r")\b"
+        r"|\b(?:"+pattern+r")(?:[ -]free|\s+ke\s+(?:bina|bagair))\b",t)]
     if blocked:out["allergens"]=blocked
     m=re.search(r"(?:order|get me|make it|add|mangwa do)\s+(\d+)",t) or re.search(r"\b(\d+)\s+(?:paneer|chicken|veg|biryani|dosa|items)",t)
     if m:out["quantity"]=min(100,int(m[1]))
@@ -90,10 +98,52 @@ def set_constraints(uid,parsed,edit=False):
     hard={k:v for k,v in parsed.items() if k in {"max_total","max_eta_minutes","diet","allergens","min_spice","max_spice"}}
     with db.transaction(uid) as s:
         old=s["chat"].get("constraints",{}) if edit else {}
+        if "allergens" in hard and edit:
+            hard["allergens"]=sorted(set(old.get("allergens",[])) | set(hard["allergens"]))
         if "max_spice" in hard:old.pop("min_spice",None)
         if "min_spice" in hard:old.pop("max_spice",None)
         s["chat"]["constraints"]={**old,**hard}
+        s["chat"]["pending"]=None;s["confirmation"]=None;s["chat"].pop("pending_clear",None)
+def offer_clear_cart(uid,text,version):
+    """Store a clear-cart offer, never an order confirmation."""
+    with db.transaction(uid) as s:
+        if not s["cart"] or s["cartVersion"]!=version:
+            return {"kind":"clarify","reply":"Your cart changed. Please review it before trying again."}
+        s["chat"]["pending_clear"]={"request":text,"version":version,"expires_at":time.time()+300}
         s["chat"]["pending"]=None;s["confirmation"]=None
+    return {"kind":"clarify","reply":"Your cart has items from another restaurant. Would you like to clear it and continue with your new request?"}
+
+def asks_to_clear_cart(reply):
+    t=reply.lower()
+    return bool(re.search(r"\b(?:clear|empty|remove|delete|khali|khaali|saaf)\b",t)
+                and re.search(r"\b(?:cart|items|restaurant)\b",t)
+                and ("?" in t or re.search(r"would you|shall i|should i|do you want",t)))
+
+async def handle_clear_consent(uid,text,tools):
+    """Consume a cart-clear offer without ever placing an order."""
+    t=text.strip().lower()
+    with db.transaction(uid) as s:
+        offer=s["chat"].pop("pending_clear",None)
+        if NO.fullmatch(t):
+            return {"kind":"message","reply":"Okay, I kept your current cart. No order was placed."}
+        if not offer or offer["expires_at"]<=time.time() or offer["version"]!=s["cartVersion"] or not s["cart"] or s.get("confirmation"):
+            return {"kind":"clarify","reply":"The cart-clear request expired or your cart changed. Please review your cart and try again."}
+        items=list(s["cart"])
+        original=offer["request"]
+        version=s["cartVersion"]
+        s["chat"]["pending"]=None;s["confirmation"]=None
+    # Every removal still goes through the same authenticated MCP tool.
+    # Stop if an unrelated edit changes the cart during the operation.
+    for item in items:
+        if db.read_state(uid)["cartVersion"]!=version:
+            return {"kind":"clarify","reply":"Your cart changed while clearing it. Please review your cart; no order was placed."}
+        await tools.call("add_to_cart",{"dish_id":item["dish_id"],"quantity":0,"mode":"set"})
+        version+=1
+    parsed=parse(original)
+    set_constraints(uid,parsed)
+    # Prepare a fresh preview, never place_order on this approval.
+    return await fallback(uid,original,parsed,tools)
+
 def is_explicit_allergy_conflict(parsed,p):
     q=c.norm(parsed.get("query"));allergy=set(p["allergens"])|set(parsed.get("allergens",[]))
     return ("shellfish" in allergy and ("prawn" in q or "crab" in q)) or ("egg" in allergy and "egg" in q) or ("peanut" in allergy and "peanut" in q)
@@ -120,7 +170,7 @@ async def fallback(uid,text,parsed,tools,*,browse=False):
         return {"kind":"message","reply":"Here are matching choices:\n\n"+"\n".join(lines)+"\n\nTell me which one you want to add.","recommendations":choices[:3]}
     d=r["dishes"][0];await tools.call("get_menu",{"restaurant_id":d["restaurant_id"]})
     if not edit and s["cart"] and any(c.D[i["dish_id"]]["restaurant_id"]!=d["restaurant_id"] for i in s["cart"]):
-        return {"kind":"clarify","reply":"Your cart has items from another restaurant. Would you like to clear it first?"}
+        return offer_clear_cart(uid,text,s["cartVersion"])
     if edit:
         for item in s["cart"]:await tools.call("add_to_cart",{"dish_id":item["dish_id"],"quantity":0,"mode":"set"})
     await tools.call("add_to_cart",{"dish_id":d["id"],"quantity":qty})
@@ -181,6 +231,15 @@ async def llm_graph(uid,text,tools,*,browse=False):
     return {"kind":"clarify" if "?" in final else "refusal" if not recommendations else "message","reply":final or "What would you like to order?","recommendations":recommendations,"usage":usage}
 async def route(uid,text,tools):
     t=text.strip().lower();s=db.read_state(uid);parsed=parse(t)
+    # A generic yes/no refers to the most recent explicit pending action.
+    # It cannot accidentally become an order confirmation for a cart-clear offer.
+    if s["chat"].get("pending_clear"):
+        if CLEAR_YES.fullmatch(t) or NO.fullmatch(t):
+            return await handle_clear_consent(uid,text,tools)
+        if POSITIVE.fullmatch(t):
+            return {"kind":"clarify","reply":"I was asking whether to clear your current cart. Please say yes or no; no order has been placed."}
+        # A new request supersedes the old cart-clear offer.
+        with db.transaction(uid) as x:x["chat"].pop("pending_clear",None)
     if POSITIVE.fullmatch(t):
         pending=s["chat"].get("pending");cprev=s.get("confirmation")
         if not pending or not cprev or pending!=cprev["id"] or cprev["expires_at"]<=time.time():
@@ -246,6 +305,13 @@ async def route(uid,text,tools):
                 recovered["usage"]=result.get("usage")
                 recovered["engine"]="groq-recovery"
                 return recovered
+            # A model may ask to clear an incompatible existing cart. Track
+            # that question in server-owned state instead of relying on chat text.
+            if (not browsing and not mutation and s["cart"] and
+                actionable_order(text,parsed) and asks_to_clear_cart(result.get("reply",""))):
+                pending=offer_clear_cart(uid,text,s["cartVersion"])
+                pending["usage"]=result.get("usage")
+                return {**pending,"engine":"groq-langgraph"}
             return {**result,"engine":"groq-langgraph"}
         except Exception as e:
             # Avoid repeating a mutation if the LLM failed after adding something.
