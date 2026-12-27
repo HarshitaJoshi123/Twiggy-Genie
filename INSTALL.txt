@@ -1,0 +1,30 @@
+TWIGGY GENIE — AGENT QUALITY & EVAL REPORT PATCH
+
+Stop the running app, copy backend/agent.py and evals/run_evals.py into the
+same locations in your existing project. Do NOT replace backend/main.py,
+frontend, database files or .env.
+
+Restart:
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+With the server running, use a second terminal:
+.\.venv\Scripts\python.exe -m evals.run_evals --base-url http://127.0.0.1:8000 --count 40 --output evals/results-groq.json
+
+The evaluator writes UTF-8 (including the rupee symbol), atomically
+checkpointing after every completed case. It retains actual model usage
+for recovery responses and reports fees only if configured rates exist.
+
+Changes: more explicit ask-vs-act policy, read-only catalogue browsing,
+and a deterministic recovery path for clearly constrained ordering
+requests when the model fails to create a cart. Recovery only uses safe
+catalogue tools. No change to the backend validators, confirmation
+requirement, datasets, profile constraints, MCP schemas or frontend.
+
+Some sample requests have no exact match in their prescribed city.
+Those remain safely refused or clarified rather than being fabricated.
+
+Tested locally with a mocked model and actual pure commerce functions:
+constrained order creates safe preview; explicit confirmation places
+order; vague request clarifies; browse returns options without adding;
+allergenic/unavailable items refused. Python syntax and UTF-8 checkpoint
+tests passed. Real Groq re-evaluation must be run by the owner.

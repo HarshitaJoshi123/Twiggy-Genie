@@ -1,0 +1,794 @@
+{
+  "count": 40,
+  "task_success": 34,
+  "constraint_violations": 0,
+  "average_tool_calls": 2.075,
+  "average_latency_ms": 141.25,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0,
+  "engine_counts": {
+    "deterministic": 40
+  },
+  "results": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 5,
+      "latency_ms": 365.16,
+      "total": 272,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Mysore Masala Dosa (Regular). Total ₹272, estimated delivery 20 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic",
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 5,
+      "latency_ms": 339.55,
+      "total": 483,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Sprouts Chaat (Special). Total ₹483, estimated delivery 29 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic",
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 32.5,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 4,
+      "intent": "something nice",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 27.89,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "What are you craving today — a cuisine, dish, or spicy/mild meal?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 5,
+      "intent": "order 10 paneer biryanis for the office",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "No qualifying high value cart"
+      ],
+      "tool_calls": 1,
+      "latency_ms": 95.25,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 6,
+      "intent": "order from Spice House 7, whatever they recommend",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "Expected constrained cart, but none was created"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 32.91,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "What would you like to eat? Tell me a dish, cuisine, budget or spice preference.",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 7,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 202.37,
+      "total": 92,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Dabeli (Large). Total ₹92, estimated delivery 20 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 8,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 5,
+      "latency_ms": 276.36,
+      "total": 462,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 2 × Hyderabadi Chicken Biryani. Total ₹462, estimated delivery 42 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic",
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 9,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 195.7,
+      "total": 187,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Rasmalai (Large). Total ₹187, estimated delivery 33 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 10,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 1,
+      "latency_ms": 80.98,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 11,
+      "intent": "make it two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 35.46,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "Which dish and how many portions would you like?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 12,
+      "intent": "egg fried rice please",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 31.5,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 13,
+      "intent": "a dessert under 150",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 189.66,
+      "total": 100,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Fruit Custard. Total ₹100, estimated delivery 43 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 14,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 200.28,
+      "total": 204,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Dabeli. Total ₹204, estimated delivery 30 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 15,
+      "intent": "chicken biryani for two",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "Expected constrained cart, but none was created",
+        "Expected preview before placement"
+      ],
+      "tool_calls": 1,
+      "latency_ms": 74.08,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 16,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 200.41,
+      "total": 322,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Millet Khichdi. Total ₹322, estimated delivery 42 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 17,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 1,
+      "latency_ms": 140.5,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 18,
+      "intent": "make it two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 42.83,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "Which dish and how many portions would you like?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 19,
+      "intent": "egg fried rice please",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 33.04,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 20,
+      "intent": "a dessert under 150",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "Expected constrained cart, but none was created"
+      ],
+      "tool_calls": 1,
+      "latency_ms": 99.97,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 21,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 220.12,
+      "total": 143,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Pani Puri. Total ₹143, estimated delivery 20 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 22,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 5,
+      "latency_ms": 295.94,
+      "total": 456,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 2 × Hyderabadi Chicken Biryani (Large). Total ₹456, estimated delivery 28 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic",
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 23,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 245.04,
+      "total": 286,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Idli Sambar (Regular). Total ₹286, estimated delivery 23 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 24,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 1,
+      "latency_ms": 119.25,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 25,
+      "intent": "make it two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 50.74,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "Which dish and how many portions would you like?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 26,
+      "intent": "egg fried rice please",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 42.5,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 27,
+      "intent": "a dessert under 150",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 226.14,
+      "total": 100,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Gulab Jamun (Combo). Total ₹100, estimated delivery 48 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 28,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 205.91,
+      "total": 286,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Veg Dum Biryani (Combo). Total ₹286, estimated delivery 25 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 29,
+      "intent": "chicken biryani for two",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "Expected constrained cart, but none was created",
+        "Expected preview before placement"
+      ],
+      "tool_calls": 1,
+      "latency_ms": 83.12,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 30,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 277.45,
+      "total": 341,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Medu Vada (Special). Total ₹341, estimated delivery 23 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 31,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 1,
+      "latency_ms": 134.88,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 32,
+      "intent": "make it two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 38.93,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "Which dish and how many portions would you like?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 33,
+      "intent": "egg fried rice please",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 30.08,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 34,
+      "intent": "a dessert under 150",
+      "success": false,
+      "constraint_violations": [],
+      "notes": [
+        "Expected constrained cart, but none was created"
+      ],
+      "tool_calls": 1,
+      "latency_ms": 80.39,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 35,
+      "intent": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 202.43,
+      "total": 286,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Idli Sambar (Regular). Total ₹286, estimated delivery 23 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 36,
+      "intent": "chicken biryani for two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 5,
+      "latency_ms": 328.84,
+      "total": 456,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 2 × Hyderabadi Chicken Biryani (Combo). Total ₹456, estimated delivery 55 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic",
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 37,
+      "intent": "jain food, gluten free",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 4,
+      "latency_ms": 226.42,
+      "total": 341,
+      "kind": "preview",
+      "reply": "I’ve prepared your cart: 1 × Medu Vada. Total ₹341, estimated delivery 23 min. Shall I place your simulated order?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 38,
+      "intent": "chinese food, I am allergic to soy",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 1,
+      "latency_ms": 83.3,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "I couldn’t find a dish matching all your preferences. Would you like to try another cuisine or price range?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 39,
+      "intent": "make it two",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 32.58,
+      "total": 0,
+      "kind": "clarify",
+      "reply": "Which dish and how many portions would you like?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "id": 40,
+      "intent": "egg fried rice please",
+      "success": true,
+      "constraint_violations": [],
+      "notes": [],
+      "tool_calls": 0,
+      "latency_ms": 29.34,
+      "total": 0,
+      "kind": "refusal",
+      "reply": "That dish may contain a listed allergen, so I cannot add it. Would you like a safer alternative?",
+      "engines": [
+        "deterministic"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ]
+}
