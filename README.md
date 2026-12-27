@@ -34,6 +34,28 @@ Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform in
 | Context-Aware Recommendations | Provides food suggestions based on the time of day and available weather information. |
 | Demo Mode | Allows users to explore the application without creating a permanent account. |
 
+## Application Screenshots
+
+### Landing Page
+
+![Landing Page](docs/screenshots/landing.webp)
+
+### User Registration
+
+![User Registration](docs/screenshots/signup.webp)
+
+### Genie AI Assistant
+
+![Genie AI Assistant](docs/screenshots/genie.webp)
+
+### Explore Menu
+
+![Explore Menu](docs/screenshots/explore.webp)
+
+### Remote MCP Integration
+
+![MCP Integration](docs/screenshots/mcp.webp)
+
 ## Architecture
 
 ```mermaid
