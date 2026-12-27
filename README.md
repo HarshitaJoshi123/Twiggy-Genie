@@ -48,6 +48,10 @@ Built using **Agentic AI and the Model Context Protocol (MCP)**, the platform in
 
 ![Genie AI Assistant](docs/screenshots/genie.webp)
 
+### Conversational Ordering and Cart Preview
+
+![Conversational Ordering](docs/screenshots/ordering.webp)
+
 ### Explore Menu
 
 ![Explore Menu](docs/screenshots/explore.webp)
